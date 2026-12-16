@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo – El Fortín Veterinaria</title>
+<meta name="claude:search" content="Demo de propuesta de una landing page para una veterinaria, con turnero online simulado. El visitante elige servicio, día y horario y completa sus datos; nada se envía. Diseño verde y crema con ilustración de un perro y un gato, horarios, opiniones y contacto. Página de ejemplo para presentar a un comercio, no su sitio oficial.">
+<style>:root{color-scheme:light}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --verde:#1f5f4a; --verde-2:#2f7d63; --crema:#f7f3ec; --arena:#efe6d8;
+    --tinta:#1d2421; --gris:#5d6964; --acento:#e07a3f; --blanco:#fff;
+    --radio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* Banner demo */
+  .demo{background:#2b2b2b;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+  .demo b{color:#ffd29a}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(247,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e6dccb}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:20px;font-weight:600;text-decoration:none}
+  .logo span.ico{width:36px;height:36px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+  nav ul a{text-decoration:none;color:var(--gris)}
+  nav ul a:hover{color:var(--verde)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px Inter,sans-serif;border-radius:999px;padding:12px 22px;text-decoration:none;transition:.15s}
+  .btn-p{background:var(--verde);color:#fff}.btn-p:hover{background:var(--verde-2)}
+  .btn-s{background:transparent;color:var(--verde);border:1.5px solid var(--verde)}.btn-s:hover{background:#fff}
+  @media(max-width:760px){nav ul{display:none}.logo{font-size:17px}nav .btn{padding:9px 14px;font-size:14px;white-space:nowrap}table.hor{font-size:13.5px}table.hor td:last-child{white-space:nowrap}}
+
+  /* Hero */
+  .hero{padding:70px 0 60px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .pill{display:inline-block;background:var(--arena);color:var(--verde);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5vw,56px);margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--verde)}
+  .hero p.lead{font-size:18px;color:var(--gris);max-width:520px;margin-bottom:28px}
+  .hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;margin-top:34px}
+  .stats div{font-size:13px;color:var(--gris)}
+  .stats b{display:block;font-family:Fraunces,serif;font-size:28px;color:var(--tinta)}
+  .hero-art{background:var(--verde);border-radius:28px;aspect-ratio:4/4.3;position:relative;overflow:hidden}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero-card{position:absolute;left:-24px;bottom:30px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.12);font-size:14px;display:flex;gap:12px;align-items:center}
+  .hero-card .dot{width:10px;height:10px;border-radius:50%;background:#2fbf71}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:420px;aspect-ratio:1}.hero-card{left:16px}}
+
+  section{padding:70px 0}
+  .tit{max-width:620px;margin-bottom:38px}
+  .tit h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+  .tit p{color:var(--gris)}
+
+  /* Servicios */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:#fff;border-radius:var(--radio);padding:24px;border:1px solid #ece3d4}
+  .card .i{width:44px;height:44px;border-radius:12px;background:var(--arena);display:grid;place-items:center;margin-bottom:14px;font-size:22px}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card p{font-size:14.5px;color:var(--gris)}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+  /* Turnero */
+  #turnos{background:var(--verde);color:#fff}
+  #turnos .tit p{color:#cfe3da}
+  .turnero{background:#fff;color:var(--tinta);border-radius:24px;padding:28px;display:grid;grid-template-columns:240px 1fr;gap:30px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  .pasos{list-style:none;border-right:1px solid #eee;padding-right:20px}
+  .pasos li{display:flex;gap:12px;align-items:center;padding:12px 0;color:#9aa49f;font-size:15px}
+  .pasos li .n{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+  .pasos li.act{color:var(--verde);font-weight:600}
+  .pasos li.ok{color:var(--tinta)}
+  .pasos li.ok .n{background:var(--verde);border-color:var(--verde);color:#fff}
+  .turnero>div{min-width:0}
+  .paso{display:none}.paso.vis{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .paso h3{font-size:22px;margin-bottom:16px}
+  .opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .op{border:1.5px solid #e6e1d8;border-radius:14px;padding:14px 16px;cursor:pointer;background:#fff;text-align:left;font:inherit;transition:.12s}
+  .op:hover{border-color:var(--verde-2)}
+  .op.sel{border-color:var(--verde);background:#eef6f2}
+  .op b{display:block;font-size:15.5px}.op small{color:var(--gris);font-size:13px}
+  .dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+  .dia{flex:none;width:64px;border:1.5px solid #e6e1d8;border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;background:#fff;font:inherit}
+  .dia small{display:block;font-size:11px;color:var(--gris);text-transform:uppercase}
+  .dia b{font-size:20px;font-family:Fraunces,serif}
+  .dia.sel{background:var(--verde);border-color:var(--verde);color:#fff}.dia.sel small{color:#cfe3da}
+  .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+  .hora{border:1.5px solid #e6e1d8;border-radius:10px;padding:9px 0;text-align:center;cursor:pointer;background:#fff;font:600 14px Inter,sans-serif}
+  .hora.sel{background:var(--verde);border-color:var(--verde);color:#fff}
+  .hora:disabled{color:#c3c3c3;text-decoration:line-through;cursor:not-allowed;background:#fafafa}
+  .franja{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 8px}
+  form .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  label{font-size:13px;color:var(--gris);display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;border:1.5px solid #e6e1d8;border-radius:10px;padding:11px 12px;font:15px Inter,sans-serif;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde)}
+  .acc-paso{display:flex;justify-content:space-between;margin-top:22px}
+  .resumen{background:var(--crema);border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+  .resumen b{color:var(--verde)}
+  .confirm{text-align:center;padding:10px 0}
+  .confirm .check{width:64px;height:64px;border-radius:50%;background:#e4f4ec;display:grid;place-items:center;margin:0 auto 16px;font-size:30px;color:var(--verde)}
+  .nota-demo{font-size:13px;color:#8a6d3b;background:#fff7e8;border:1px dashed #e9c98a;border-radius:10px;padding:10px 12px;margin-top:16px;text-align:left}
+  .urg{background:#fff3ee;border:1px solid #f4c8b0;color:#9b4a1e;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+  @media(max-width:760px){.turnero{grid-template-columns:1fr;padding:20px}.pasos{display:flex;border:0;padding:0;gap:6px;overflow-x:auto}.pasos li{padding:0}.pasos li .t{display:none}.opciones,form .fila{grid-template-columns:1fr}}
+
+  /* Opiniones */
+  .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .op-c{background:#fff;border-radius:var(--radio);padding:24px;border:1px solid #ece3d4}
+  .estrellas{color:#e0a23f;letter-spacing:2px;margin-bottom:10px}
+  .op-c p{font-size:15px;margin-bottom:12px}
+  .op-c small{color:var(--gris)}
+  @media(max-width:860px){.ops{grid-template-columns:1fr}}
+
+  /* Contacto */
+  .contacto{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .info{background:#fff;border-radius:var(--radio);padding:28px;border:1px solid #ece3d4}
+  .info h3{font-size:22px;margin-bottom:16px}
+  .info dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:15px}
+  .info dt{color:var(--gris)}
+  table.hor{width:100%;border-collapse:collapse;font-size:15px}
+  table.hor td{padding:8px 0;border-bottom:1px solid #f0ebe2}
+  table.hor td:last-child{text-align:right}
+  table.hor tr.hoy td{color:var(--verde);font-weight:600}
+  .mapa{border-radius:var(--radio);overflow:hidden;min-height:320px;background:#dfe9e3;position:relative}
+  .mapa svg{position:absolute;inset:0;width:100%;height:100%}
+  .mapa .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);background:var(--verde);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+  @media(max-width:860px){.contacto{grid-template-columns:1fr}}
+
+  footer{padding:30px 0 90px;color:var(--gris);font-size:14px;text-align:center}
+  .wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:pointer;border:0;z-index:30}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Demo de propuesta</b> · No es el sitio oficial de El Fortín Veterinaria · Los turnos de esta página no se envían a nadie</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="ico">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><ellipse cx="6" cy="9" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="9" rx="2.2" ry="2.8"/><path d="M12 11c-3.5 0-6.5 4.2-6.5 6.6 0 1.8 1.5 2.6 3.2 2.6 1.4 0 2.2-.7 3.3-.7s1.9.7 3.3.7c1.7 0 3.2-.8 3.2-2.6C18.5 15.2 15.5 11 12 11z"/></svg>
+    </span><span id="nombreNav"></span></a>
+    <ul><li><a href="#servicios">Servicios</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#contacto">Contacto</a></li></ul>
+    <a href="#turnos" class="btn btn-p">Sacar turno</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill" id="pillUbic"></span>
+      <h1>Cuidamos a tu mascota <em>como a uno más de la familia</em>.</h1>
+      <p class="lead">Consultas, vacunas, cirugías y controles en el centro de Villa María. Sacá tu turno online en menos de un minuto, a cualquier hora.</p>
+      <div class="acc">
+        <a href="#turnos" class="btn btn-p">Sacar turno online →</a>
+        <a href="#contacto" class="btn btn-s">Ver horarios</a>
+      </div>
+      <div class="stats">
+        <div><b id="statRating"></b>en Google</div>
+        <div><b id="statResenas"></b>reseñas</div>
+        <div><b>24/7</b>turnos online</div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="hero-art">
+        <svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMid slice">
+          <circle cx="330" cy="70" r="120" fill="#2f7d63"/>
+          <circle cx="60" cy="400" r="140" fill="#174b3a"/>
+          <!-- perro -->
+          <g transform="translate(95 60)">
+            <ellipse cx="110" cy="250" rx="120" ry="18" fill="#174b3a"/>
+            <path d="M40 230c-10-60 10-120 70-130 60-10 100 40 95 100-2 25-8 30-8 30H40z" fill="#f2d3a7"/>
+            <path d="M70 105c-25-5-45 20-40 55 3 20 20 20 25 5l15-55z" fill="#b5835a"/>
+            <path d="M160 100c25-8 50 15 47 50-2 22-20 25-26 8l-21-58z" fill="#b5835a"/>
+            <ellipse cx="115" cy="130" rx="58" ry="55" fill="#f2d3a7"/>
+            <circle cx="95" cy="125" r="7" fill="#1d2421"/><circle cx="137" cy="125" r="7" fill="#1d2421"/>
+            <circle cx="97" cy="122" r="2" fill="#fff"/><circle cx="139" cy="122" r="2" fill="#fff"/>
+            <ellipse cx="116" cy="150" rx="13" ry="9" fill="#1d2421"/>
+            <path d="M104 165q12 12 24 0" stroke="#1d2421" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M75 200h80" stroke="#e07a3f" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="115" cy="212" r="9" fill="#ffd29a"/>
+          </g>
+          <!-- gato -->
+          <g transform="translate(20 230)">
+            <path d="M20 150c0-40 15-70 45-70s45 30 45 70z" fill="#4a4f4c"/>
+            <path d="M30 70l8-35 22 22zM100 70l-8-35-22 22z" fill="#4a4f4c"/>
+            <circle cx="65" cy="80" r="35" fill="#4a4f4c"/>
+            <ellipse cx="52" cy="78" rx="5" ry="7" fill="#c8e86a"/><ellipse cx="78" cy="78" rx="5" ry="7" fill="#c8e86a"/>
+            <path d="M61 92l4 4 4-4" fill="#e9a0a0"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-card"><span class="dot"></span><div><b>Próximo turno libre</b><br><span id="proxTurno" style="color:var(--gris)"></span></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="tit"><h2>Todo lo que tu mascota necesita, en un solo lugar</h2><p>Atención clínica, prevención y cuidado para perros, gatos y otras mascotas.</p></div>
+    <div class="grid" id="gridServicios"></div>
+  </div>
+</section>
+
+<section id="turnos">
+  <div class="wrap">
+    <div class="tit"><h2>Sacá tu turno online</h2><p>Elegí el servicio, el día y el horario. Te llega la confirmación al instante y un recordatorio el día anterior.</p></div>
+    <div class="turnero">
+      <ol class="pasos" id="pasos">
+        <li class="act"><span class="n">1</span><span class="t">Servicio</span></li>
+        <li><span class="n">2</span><span class="t">Día y horario</span></li>
+        <li><span class="n">3</span><span class="t">Tus datos</span></li>
+        <li><span class="n">4</span><span class="t">Confirmación</span></li>
+      </ol>
+      <div>
+        <div class="paso vis" data-p="1">
+          <h3>¿Qué necesitás?</h3>
+          <div class="opciones" id="opServicios"></div>
+          <div class="urg" id="urg">🚨 <b>¿Es una urgencia?</b> No esperes un turno: llamanos ya al <span class="telTxt"></span>.</div>
+          <div class="acc-paso"><span></span><button class="btn btn-p" id="sig1" disabled>Siguiente →</button></div>
+        </div>
+        <div class="paso" data-p="2">
+          <h3>Elegí día y horario</h3>
+          <div class="dias" id="dias"></div>
+          <div id="horas"></div>
+          <div class="acc-paso"><button class="btn btn-s" data-atras>← Atrás</button><button class="btn btn-p" id="sig2" disabled>Siguiente →</button></div>
+        </div>
+        <div class="paso" data-p="3">
+          <h3>Tus datos y los de tu mascota</h3>
+          <div class="resumen" id="resumen"></div>
+          <form id="form" novalidate>
+            <div class="fila">
+              <div><label>Tu nombre</label><input name="nombre" required placeholder="Ej: Laura Gómez"></div>
+              <div><label>Celular (WhatsApp)</label><input name="tel" required placeholder="353 4xx-xxxx" inputmode="tel"></div>
+            </div>
+            <div class="fila">
+              <div><label>Nombre de tu mascota</label><input name="mascota" required placeholder="Ej: Toby"></div>
+              <div><label>Especie</label><select name="especie"><option>Perro</option><option>Gato</option><option>Otro</option></select></div>
+            </div>
+            <div><label>Motivo de la consulta (opcional)</label><textarea name="motivo" rows="2" placeholder="Contanos brevemente qué le pasa"></textarea></div>
+          </form>
+          <div class="acc-paso"><button class="btn btn-s" data-atras>← Atrás</button><button class="btn btn-p" id="confirmar">Confirmar turno</button></div>
+        </div>
+        <div class="paso" data-p="4">
+          <div class="confirm">
+            <div class="check">✓</div>
+            <h3>¡Turno reservado!</h3>
+            <p id="confTxt" style="color:var(--gris);margin-top:8px"></p>
+            <div class="nota-demo"><b>Esto es una demo.</b> En la versión real, el turno queda en la agenda de la veterinaria, al cliente le llega la confirmación por WhatsApp o mail y un recordatorio el día anterior, y ese horario deja de estar disponible.</div>
+            <div class="acc-paso" style="justify-content:center"><button class="btn btn-s" id="otro">Sacar otro turno</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones">
+  <div class="wrap">
+    <div class="tit"><h2>Lo que dicen nuestros clientes</h2><p id="opSub"></p></div>
+    <div class="ops" id="ops"></div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:20px">
+  <div class="wrap contacto">
+    <div class="info">
+      <h3>Horarios y contacto</h3>
+      <table class="hor" id="tablaHor"></table>
+      <dl style="margin-top:20px">
+        <dt>Dirección</dt><dd id="dir"></dd>
+        <dt>Teléfono</dt><dd class="telTxt"></dd>
+      </dl>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#turnos" class="btn btn-p">Sacar turno</a>
+        <button class="btn btn-s" data-demo-link>Cómo llegar</button>
+      </div>
+    </div>
+    <div class="mapa">
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="320" fill="#e3ece6"/>
+        <g stroke="#fff" stroke-width="14"><path d="M0 90h400M0 200h400M0 290h400M70 0v320M190 0v320M310 0v320"/></g>
+        <g stroke="#f5efe3" stroke-width="22"><path d="M0 145h400"/></g>
+        <rect x="205" y="210" width="90" height="70" rx="6" fill="#cfe0c9"/>
+      </svg>
+      <div class="pin" id="pinTxt"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="footNombre"></span> · Villa María, Córdoba<br>
+  <small>Demo de propuesta hecha por Martín Ledo · No es el sitio oficial del comercio</small>
+</footer>
+
+<button class="wa" data-demo-link aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================================================================
+   CONFIGURACIÓN: cambiando este bloque se adapta la plantilla a otra
+   veterinaria. Horarios: [apertura, cierre] en formato "HH:MM".
+   ====================================================================== */
+const CONFIG = {
+  nombre: "El Fortín Veterinaria",
+  direccion: "San Martín 653, Centro, Villa María",
+  telefono: "0353 406-5029",
+  rating: 4.8,
+  resenas: 348,
+  duracionTurnoMin: 30,
+  horarios: {
+    1: [["09:00","13:00"],["16:30","21:00"]],
+    2: [["09:00","13:00"],["16:30","21:00"]],
+    3: [["09:00","13:00"],["16:30","21:00"]],
+    4: [["09:00","13:00"],["16:30","21:00"]],
+    5: [["09:00","13:00"],["16:30","21:00"]],
+    6: [["09:00","13:00"],["17:00","21:00"]],
+    0: []
+  },
+  servicios: [
+    {id:"consulta", ico:"🩺", nombre:"Consulta clínica", desc:"Revisión general, diagnóstico y tratamiento.", dur:"30 min"},
+    {id:"vacunas",  ico:"💉", nombre:"Vacunación", desc:"Plan de vacunas para cachorros y adultos, con libreta al día.", dur:"20 min"},
+    {id:"control",  ico:"📋", nombre:"Control y seguimiento", desc:"Controles post tratamiento o post cirugía.", dur:"20 min"},
+    {id:"cirugia",  ico:"✂️", nombre:"Consulta prequirúrgica", desc:"Evaluación y estudios previos a castraciones y cirugías.", dur:"30 min"}
+  ],
+  opiniones: [
+    {texto:"Excelente atención. El veterinario explicó todo con mucha claridad. Quedé muy conforme con el servicio.", fuente:"Resumen de una reseña de Google"},
+    {texto:"Desde que lo vio supe que estaba en el lugar correcto. Profesionalismo y mucho cariño con mi gata.", fuente:"Resumen de una reseña de Google"},
+    {texto:"Los mejores de la zona. Atención excelente.", fuente:"Resumen de una reseña de Google"}
+  ]
+};
+
+/* ---------------------------------------------------------------------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const DIAS_C = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const toMin = h => {const [a,b]=h.split(":").map(Number);return a*60+b};
+const toHH = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800)}
+
+// Textos fijos
+$("#nombreNav").textContent = CONFIG.nombre;
+$("#footNombre").textContent = CONFIG.nombre;
+$("#pillUbic").textContent = "📍 " + CONFIG.direccion;
+$("#statRating").textContent = CONFIG.rating.toFixed(1).replace(".",",") + " ★";
+$("#statResenas").textContent = CONFIG.resenas;
+$("#dir").textContent = CONFIG.direccion;
+$("#pinTxt").textContent = "📍 " + CONFIG.nombre;
+$$(".telTxt").forEach(e=>e.textContent = CONFIG.telefono);
+$("#opSub").textContent = `${CONFIG.rating.toFixed(1).replace(".",",")} de 5 en Google, con ${CONFIG.resenas} reseñas.`;
+document.title = "Demo – " + CONFIG.nombre;
+
+// Servicios
+$("#gridServicios").innerHTML = CONFIG.servicios.map(s=>`<div class="card"><div class="i">${s.ico}</div><h3>${s.nombre}</h3><p>${s.desc}</p></div>`).join("");
+
+// Opiniones
+$("#ops").innerHTML = CONFIG.opiniones.map(o=>`<div class="op-c"><div class="estrellas">★★★★★</div><p>“${o.texto}”</p><small>${o.fuente}</small></div>`).join("");
+
+// Tabla de horarios
+const hoyD = new Date().getDay();
+$("#tablaHor").innerHTML = [1,2,3,4,5,6,0].map(d=>{
+  const f = CONFIG.horarios[d];
+  const txt = f.length ? f.map(r=>r.join(" – ")).join(" / ") : "Cerrado";
+  return `<tr class="${d===hoyD?'hoy':''}"><td>${DIAS[d]}${d===hoyD?' (hoy)':''}</td><td>${txt}</td></tr>`;
+}).join("");
+
+// Ocupación simulada estable (para que parezca una agenda real)
+function ocupado(fecha, min){
+  const s = fecha.getDate()*31 + fecha.getMonth()*7 + min;
+  return ((s*9301+49297)%233280)/233280 < 0.32;
+}
+function slots(fecha){
+  const ahora = new Date(); const esHoy = fecha.toDateString()===ahora.toDateString();
+  const nowMin = ahora.getHours()*60+ahora.getMinutes();
+  return (CONFIG.horarios[fecha.getDay()]||[]).map(([a,b])=>{
+    const out=[]; for(let m=toMin(a); m+CONFIG.duracionTurnoMin<=toMin(b); m+=CONFIG.duracionTurnoMin){
+      out.push({m, libre: !(esHoy && m<=nowMin+30) && !ocupado(fecha,m)});
+    } return out;
+  });
+}
+
+// Próximo turno libre (hero)
+(function(){
+  const d=new Date();
+  for(let i=0;i<14;i++){const f=new Date(d);f.setDate(d.getDate()+i);
+    for(const fr of slots(f)){const s=fr.find(x=>x.libre); if(s){
+      $("#proxTurno").textContent=(i===0?"Hoy":i===1?"Mañana":DIAS[f.getDay()]+" "+f.getDate())+" a las "+toHH(s.m)+" hs"; return;}}}
+})();
+
+// ---------- Turnero ----------
+const estado = {servicio:null, fecha:null, hora:null};
+function irA(n){
+  $$(".paso").forEach(p=>p.classList.toggle("vis", +p.dataset.p===n));
+  $$("#pasos li").forEach((li,i)=>{li.classList.toggle("act",i+1===n);li.classList.toggle("ok",i+1<n)});
+}
+$("#opServicios").innerHTML = CONFIG.servicios.map(s=>`<button class="op" data-s="${s.id}"><b>${s.ico} ${s.nombre}</b><small>${s.dur}</small></button>`).join("")
+  + `<button class="op" data-s="urgencia"><b>🚨 Urgencia</b><small>Atención inmediata</small></button>`;
+$$("#opServicios .op").forEach(b=>b.onclick=()=>{
+  $$("#opServicios .op").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+  const urg = b.dataset.s==="urgencia";
+  $("#urg").style.display = urg?"block":"none";
+  estado.servicio = urg?null:CONFIG.servicios.find(s=>s.id===b.dataset.s);
+  $("#sig1").disabled = urg;
+});
+$("#sig1").onclick=()=>{renderDias(); irA(2)};
+$$("[data-atras]").forEach(b=>b.onclick=()=>irA(+b.closest(".paso").dataset.p-1));
+
+function renderDias(){
+  const cont=$("#dias"); cont.innerHTML="";
+  const hoy=new Date(); let primero=null;
+  for(let i=0;i<14;i++){
+    const f=new Date(hoy); f.setDate(hoy.getDate()+i); f.setHours(0,0,0,0);
+    if(!(CONFIG.horarios[f.getDay()]||[]).length) continue;
+    if(!slots(f).flat().some(s=>s.libre)) continue;
+    const b=document.createElement("button"); b.className="dia";
+    b.innerHTML=`<small>${i===0?"Hoy":DIAS_C[f.getDay()]}</small><b>${f.getDate()}</b>`;
+    b.onclick=()=>{$$(".dia").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");estado.fecha=f;estado.hora=null;$("#sig2").disabled=true;renderHoras()};
+    cont.appendChild(b); if(!primero) primero=b;
+  }
+  if(primero) primero.click();
+}
+function renderHoras(){
+  const fr = slots(estado.fecha), nombres=["Mañana","Tarde"];
+  $("#horas").innerHTML = fr.map((f,i)=>`<div class="franja">${nombres[i]||""}</div><div class="horas">${
+    f.map(s=>`<button class="hora" data-m="${s.m}" ${s.libre?"":"disabled"}>${toHH(s.m)}</button>`).join("")}</div>`).join("");
+  $$(".hora").forEach(b=>b.onclick=()=>{$$(".hora").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");estado.hora=+b.dataset.m;$("#sig2").disabled=false});
+}
+const fechaLarga = f => `${DIAS[f.getDay()].toLowerCase()} ${f.getDate()} de ${MESES[f.getMonth()]}`;
+$("#sig2").onclick=()=>{
+  $("#resumen").innerHTML=`<b>${estado.servicio.nombre}</b> · ${fechaLarga(estado.fecha)} a las <b>${toHH(estado.hora)} hs</b>`;
+  irA(3);
+};
+$("#confirmar").onclick=()=>{
+  const f=$("#form"); const faltan=[...f.querySelectorAll("[required]")].filter(i=>!i.value.trim());
+  f.querySelectorAll("[required]").forEach(i=>i.style.borderColor="");
+  if(faltan.length){faltan.forEach(i=>i.style.borderColor="#e07a3f");toast("Completá los campos marcados");return}
+  const d=Object.fromEntries(new FormData(f));
+  $("#confTxt").innerHTML=`${d.nombre.split(" ")[0]}, te esperamos con <b>${d.mascota}</b> el <b>${fechaLarga(estado.fecha)}</b> a las <b>${toHH(estado.hora)} hs</b> en ${CONFIG.direccion}.`;
+  irA(4);
+};
+$("#otro").onclick=()=>{$("#form").reset();$$("#opServicios .op").forEach(x=>x.classList.remove("sel"));$("#sig1").disabled=true;estado.servicio=null;irA(1)};
+
+// Links desactivados en la demo
+$$("[data-demo-link]").forEach(b=>b.onclick=()=>toast("En la versión real, este botón abre WhatsApp o Google Maps."));
+</script>
+</body>
+</html>
